@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Design QA Reviewer Agent"
+abstract: "Design QA Reviewer Agent: an open-source AI crew member for Claude Code and any agent that reads AGENTS.md. Job title: Design QA Reviewer. It reviews pages, components and images for visual defects, with a code scanner for edge stripes. Ships a code scanner plus a checklist for social images. Apache-2.0."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/design-qa-reviewer-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "Design QA Reviewer AI agent"
+  - "AI design QA"
+  - "design review checklist"
+  - "UI anti-patterns"
+  - "design qa reviewer agent skill"
+  - "Claude Code skill"
+  - "AI crew member"
+  - "open-source AI agent"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"

@@ -1,0 +1,240 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+    <img src="assets/banner-light.png" alt="Design QA Reviewer Agent: Reviews pages, components and images for visual defects, with a code scanner for edge stripes. An open-source AI agent skill." width="100%">
+  </picture>
+</p>
+
+# Design QA Reviewer Agent: AI agent skill
+
+**Design QA Reviewer Agent** (job title: Design QA Reviewer) is a free, open-source AI agent skill. It reviews pages, components and images for visual defects, with a code scanner for edge stripes. Ships a code scanner plus a checklist for social images. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-30363d)](LICENSE) [![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-30363d)](CHANGELOG.md) [![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-30363d)](skills/design-qa-reviewer-agent/SKILL.md) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-30363d)](.claude-plugin/plugin.json) [![Checks](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/actions/workflows/check.yml/badge.svg)](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/actions/workflows/check.yml)
+
+> **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**
+
+## Quick install
+
+```bash
+npx skills add bhaweshtibrewal/design-qa-reviewer-agent
+```
+
+It works as a Claude skill and a Claude Code plugin. The routes for ChatGPT, Gemini, Codex, Cursor, GitHub Copilot
+and local agents are under [Use it with](#use-it-with). Every install route is under [Install](#install).
+
+## What it does
+
+The skill makes your agent a design QA reviewer. It:
+
+1. Renders the page at 1440 and 390 px in each theme and looks at the result.
+2. Walks a visual QA checklist: grid alignment, spacing scale, type scale, computed AA contrast, focus, hover and
+   active states, empty, loading and error states, long and translated text, phone layout, dark mode and images.
+3. Catches defects no text check sees: overlap, clipping, uneven gaps and low contrast over images.
+4. Runs a code scanner for one-sided edge stripes. A strict house-style profile also flags display serifs and
+   italics. Active tab underlines, focus states and italic on quotes and citations are never flagged.
+5. Runs a generated-look pass by eye: identical card grids, default gradients, gradient text, glass and glow, mixed
+   radii, emoji icons, abstract 3D art, fake product screens and invented proof. A pattern the brand owns is skipped.
+6. Hands back findings with Critical, Major or Minor severity and a marked screenshot for each. Words found in images
+   go to Copy Editor Agent, which owns the text tells.
+7. **Real windows.** Phone widths through device emulation and a short laptop window with the browser bar showing,
+   because both hide bugs.
+8. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/design-qa-reviewer-agent.md`, detects what it
+   can and asks at most 5 questions with defaults (never a secret, never over your edits).
+
+## First run
+
+Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
+`.crew/design-qa-reviewer-agent.md` (this role's answers). If they are missing it detects what it can from your
+project, asks at most 5 short questions with a default for each and shows what it will save before saving it. Say
+"skip" to use the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a
+secret (only the name of an environment variable) and never overwrites a line you edited.
+
+## When to use it
+
+The skill loads when a request looks like one of these:
+
+- Before shipping a page, a component library change or a redesign.
+- After a UI change, before the lead reviews it.
+- Before posting a social image, carousel, slide or ad.
+- "Check this page for visual defects on phone and desktop."
+- "Remove the coloured side bars from our cards."
+- "Does this landing page look like a generated template? Tell me what gives it away."
+- As a CI check on a front-end repo (the scanner).
+
+## Example prompts
+
+```text
+Review the new pricing page at localhost:3000/pricing on desktop and phone in both themes. List visual defects with severity.
+
+Scan src/ for one-sided edge stripes and replace each with something that keeps its meaning.
+
+Check these five carousel images before we post them: contrast, crop, labels and element count.
+```
+
+## How it works
+
+1. The skill is one folder: `skills/design-qa-reviewer-agent/SKILL.md`.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown plus small standard-library Python scripts: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes.
+- Look at the rendered page or image. Source code alone misses overlap, clipping and uneven gaps.
+- Replace a stripe with something that carries the same meaning. Never just delete the signal.
+- The scanner's serif and italic rules are style choices, not defects. A brand that owns a serif, an italic or a
+  stripe in its guidelines wins. Turn that rule off and say so.
+
+## Use it with
+
+Design QA Reviewer Agent is one folder in the open Agent Skills format (`skills/design-qa-reviewer-agent/SKILL.md`), so any agent that loads that format can use it as a skill. The routes below follow each tool's own docs. This repo's CI checks the format with the Agent Skills validator.
+
+| Where | How to add it | Docs |
+|---|---|---|
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install design-qa-reviewer-agent@xtarvrse-skills` or copy `skills/design-qa-reviewer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude apps (web, desktop, mobile) | Zip `skills/design-qa-reviewer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
+| Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
+| ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
+| ChatGPT (other plans) | Attach `SKILL.md` to a project or a custom GPT and ask it to follow the file | n/a |
+| Gemini app (web, Mac, mobile; 18 or over) | Upload `SKILL.md`, the folder or a `.zip` of it on the Skills page | [Skills for Gemini Apps](https://support.google.com/gemini/answer/17094296) |
+| Codex (CLI, IDE extension, app) | Copy the folder into `.agents/skills/` in the repo or `~/.agents/skills/` | [Codex skills](https://learn.chatgpt.com/docs/build-skills) |
+| Antigravity and Gemini CLI | Copy the folder into `.agents/skills/` in the workspace or `~/.agents/skills/` | [Antigravity skills](https://antigravity.google/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
+| Cursor (now Grok Build) | Copy the folder into `.agents/skills/` or `~/.cursor/skills/` | [Skills](https://docs.grok.com/build/agents-window/skills) |
+| GitHub Copilot (VS Code, CLI, cloud agent, JetBrains) | Copy the folder into `.github/skills/`, `.agents/skills/` or `~/.copilot/skills/` | [About agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
+| Windsurf (now Devin Desktop) | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Skills](https://docs.devin.ai/desktop/cascade/skills) |
+| OpenCode, goose and other local agents | Copy the folder into `.agents/skills/` or `~/.agents/skills/`; on a local model run `ollama launch opencode` | [OpenCode skills](https://opencode.ai/docs/skills/), [goose skills](https://goose-docs.ai/docs/guides/context-engineering/using-skills), [Ollama](https://docs.ollama.com/integrations) |
+| Any other agent | Point it at `AGENTS.md`, or paste `SKILL.md` into its instructions | [AGENTS.md](https://agents.md) |
+
+One copy into the shared `.agents/skills/` folder serves Codex, Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode and goose:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/design-qa-reviewer-agent
+mkdir -p ~/.agents/skills && cp -R design-qa-reviewer-agent/skills/design-qa-reviewer-agent ~/.agents/skills/
+```
+
+Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
+
+## FAQ
+
+### What is Design QA Reviewer Agent?
+
+Design QA Reviewer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It reviews pages, components and images for visual defects, with a code scanner for edge stripes.
+
+### Is Design QA Reviewer Agent a Claude skill?
+
+Yes. Design QA Reviewer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+
+### Does Design QA Reviewer Agent work with ChatGPT and Gemini?
+
+Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On a ChatGPT plan without skills, attach `SKILL.md` to a project or a custom GPT and ask it to follow the file. Every route is under [Use it with](#use-it-with).
+
+### Does Design QA Reviewer Agent work with Codex, Cursor, GitHub Copilot or Gemini CLI?
+
+Yes. Each of them loads Agent Skills folders, per its own docs. Copy `skills/design-qa-reviewer-agent/` into `.agents/skills/` in your project, or into `~/.agents/skills/` for every project. Cursor is now called Grok Build, and Gemini CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow `AGENTS.md`.
+
+### Can Design QA Reviewer Agent run with a local model?
+
+Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into `~/.agents/skills/`, then start the agent on a local model, for example with `ollama launch opencode`.
+
+### How is Design QA Reviewer Agent installed?
+
+Run `npx skills add bhaweshtibrewal/design-qa-reviewer-agent`. The other routes are under [Install](#install): the Claude Code plugin marketplace, a manual copy or `AGENTS.md`.
+
+### Is Design QA Reviewer Agent free?
+
+Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
+
+## Install
+
+### 1. From the Xtarvrse marketplace (all skills)
+
+```text
+/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
+/plugin install design-qa-reviewer-agent@xtarvrse-skills
+```
+
+### 2. From this repo alone
+
+```text
+/plugin marketplace add bhaweshtibrewal/design-qa-reviewer-agent
+/plugin install design-qa-reviewer-agent@design-qa-reviewer-agent
+```
+
+### 3. `npx skills add`
+
+```bash
+npx skills add bhaweshtibrewal/design-qa-reviewer-agent
+```
+
+### 4. Manual copy
+
+```bash
+git clone https://github.com/bhaweshtibrewal/design-qa-reviewer-agent
+cp -R design-qa-reviewer-agent/skills/design-qa-reviewer-agent ~/.claude/skills/
+```
+
+For one project only, copy into `<project>/.claude/skills/` instead.
+
+### 5. Codex, Gemini CLI, Cursor, Copilot and other agents
+
+Copy `skills/design-qa-reviewer-agent/` into `.agents/skills/` (one project) or `~/.agents/skills/` (all projects). The route for each
+tool is under [Use it with](#use-it-with). An agent that does not load skills can follow `AGENTS.md`.
+
+Installer commands change between versions. If one fails, check it against your tool's docs.
+
+## Repo layout
+
+```text
+skills/design-qa-reviewer-agent/SKILL.mdthe workflow (Agent Skills format)
+AGENTS.md                         the same workflow for other agents
+skills/design-qa-reviewer-agent/scripts/design_slop_scan.py   the code scanner (read only)
+skills/design-qa-reviewer-agent/references/                  replacements, social checklist, rules and limits
+tests/                            plain-assert tests (python3 tests/run_all.py)
+tools/check_repo.py               lint: leaks, ids, contact details, house style
+.claude-plugin/plugin.json        plugin manifest
+.claude-plugin/marketplace.json   single-plugin marketplace
+.github/workflows/check.yml       CI: lint, skill format check, gitleaks
+CHANGELOG.md                      release notes
+assets/                           banner and social preview images
+llms.txt                          a short map of this repo for coding agents
+CITATION.cff                      how to cite this repo
+.github/repo-meta.json            GitHub description and topics
+```
+
+## Checking the repo
+
+```bash
+export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
+python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
+gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
+pip install skills-ref && agentskills validate skills/design-qa-reviewer-agent   # the skills-ref package installs agentskills
+```
+
+In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
+allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+## About the maker
+
+Built by **Bhawesh Tibrewal**, an AI entrepreneur helping the world adapt to AI. His ventures:
+
+- **[Xtarvrse](https://xtarvrse.com)**: starts and runs AI companies, one for each problem people face with AI.
+- **[Quayutec](https://quayutec.com)**: one room where AI agents, tools and people work together.
+- **[Xtarwall](https://xtarwall.com)**: agentic security for everything you ship.
+
+Want help getting more from this skill, or a version tuned to your team? Connect with Bhawesh on
+[LinkedIn](https://www.linkedin.com/in/bhaweshtibrewal), [GitHub](https://github.com/bhaweshtibrewal) or
+[bhaweshtibrewal.com](https://bhaweshtibrewal.com).
+
+## Licence
+
+Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION.cff`.
+
+Design QA Reviewer Agent, Copyright 2026 Bhawesh Tibrewal.
+
+> **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**

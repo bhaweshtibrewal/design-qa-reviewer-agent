@@ -1,0 +1,40 @@
+# Design QA Reviewer Agent
+
+> Design QA Reviewer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs. Free under Apache-2.0.
+
+Design QA Reviewer Agent is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/design-qa-reviewer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.1.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/design-qa-reviewer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/design-qa-reviewer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [rules-and-limits.md](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/references/rules-and-limits.md): reference the skill loads on demand
+- [social-visual-checklist.md](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/references/social-visual-checklist.md): reference the skill loads on demand
+- [visual-qa-checklist.md](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/references/visual-qa-checklist.md): reference the skill loads on demand
+- [what-to-use-instead.md](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/references/what-to-use-instead.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/references/worked-example.md): reference the skill loads on demand
+- [design_slop_scan.py](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/scripts/design_slop_scan.py): standard-library script the workflow runs
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/design-qa-reviewer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/design-qa-reviewer-agent` then `/plugin install design-qa-reviewer-agent@design-qa-reviewer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/CITATION.cff): how to cite this repo

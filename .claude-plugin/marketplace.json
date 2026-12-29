@@ -1,0 +1,14 @@
+{
+  "name": "design-qa-reviewer-agent",
+  "description": "Reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs. Use before shipping a page or redesign, after a UI change or before posting a social image.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "design-qa-reviewer-agent",
+      "source": "./",
+      "description": "Reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs. Use before shipping a page or redesign, after a UI change or before posting a social image."
+    }
+  ]
+}
