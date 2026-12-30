@@ -1,6 +1,6 @@
 {
   "description": "Design QA Reviewer Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/design-qa-reviewer-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/design-qa-reviewer-agent/",
   "topics": [
     "design-qa",
     "ui-design",
