@@ -120,27 +120,27 @@
 <line x1="1055.5" y1="319.0" x2="1138.8" y2="184.7" stroke="#B03A6B" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="882.9" y1="193.3" x2="891.6" y2="340.2" stroke="#B03A6B" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="882.9" y1="193.3" x2="795.5" y2="349.1" stroke="#B03A6B" stroke-opacity="0.4" stroke-width="1.2"/>
-<circle cx="1201.6" cy="86.9" r="20" fill="url(#halo)"/>
+<circle cx="1201.6" cy="86.9" r="20" fill="#B03A6B" fill-opacity=".14"/>
 <circle cx="1201.6" cy="86.9" r="4.2" fill="#B03A6B"/>
-<circle cx="1201.6" cy="86.9" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".45"/>
-<circle cx="1086.2" cy="167.5" r="20" fill="url(#halo)"/>
+<circle cx="1201.6" cy="86.9" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".5"/>
+<circle cx="1086.2" cy="167.5" r="20" fill="#B03A6B" fill-opacity=".14"/>
 <circle cx="1086.2" cy="167.5" r="4.2" fill="#B03A6B"/>
-<circle cx="1086.2" cy="167.5" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".45"/>
-<circle cx="891.6" cy="340.2" r="20" fill="url(#halo)"/>
+<circle cx="1086.2" cy="167.5" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".5"/>
+<circle cx="891.6" cy="340.2" r="20" fill="#B03A6B" fill-opacity=".14"/>
 <circle cx="891.6" cy="340.2" r="4.2" fill="#B03A6B"/>
-<circle cx="891.6" cy="340.2" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".45"/>
-<circle cx="795.5" cy="349.1" r="20" fill="url(#halo)"/>
+<circle cx="891.6" cy="340.2" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".5"/>
+<circle cx="795.5" cy="349.1" r="20" fill="#B03A6B" fill-opacity=".14"/>
 <circle cx="795.5" cy="349.1" r="4.2" fill="#B03A6B"/>
-<circle cx="795.5" cy="349.1" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".45"/>
-<circle cx="1138.8" cy="184.7" r="20" fill="url(#halo)"/>
+<circle cx="795.5" cy="349.1" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".5"/>
+<circle cx="1138.8" cy="184.7" r="20" fill="#B03A6B" fill-opacity=".14"/>
 <circle cx="1138.8" cy="184.7" r="4.2" fill="#B03A6B"/>
-<circle cx="1138.8" cy="184.7" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".45"/>
-<circle cx="1055.5" cy="319.0" r="20" fill="url(#halo)"/>
+<circle cx="1138.8" cy="184.7" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".5"/>
+<circle cx="1055.5" cy="319.0" r="20" fill="#B03A6B" fill-opacity=".14"/>
 <circle cx="1055.5" cy="319.0" r="4.2" fill="#B03A6B"/>
-<circle cx="1055.5" cy="319.0" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".45"/>
-<circle cx="882.9" cy="193.3" r="20" fill="url(#halo)"/>
+<circle cx="1055.5" cy="319.0" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".5"/>
+<circle cx="882.9" cy="193.3" r="20" fill="#B03A6B" fill-opacity=".14"/>
 <circle cx="882.9" cy="193.3" r="4.2" fill="#B03A6B"/>
-<circle cx="882.9" cy="193.3" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".45"/>
+<circle cx="882.9" cy="193.3" r="9" fill="none" stroke="#B03A6B" stroke-opacity=".5"/>
 <circle cx="1110.1" cy="232.3" r="0.6" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="1203.6" cy="176.5" r="0.8" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="945.6" cy="306.3" r="1.0" fill="#7A766E" fill-opacity=".5"/>
@@ -204,9 +204,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#E2DED6"/>
-<rect x="56" y="52" width="278" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
+<rect x="56" y="52" width="404" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
 <circle cx="73" cy="67" r="4.5" fill="#B03A6B"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">XTARVRSE SKILLS  ·  DESIGN</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">BHAWESH TIBREWAL  ·  AI AGENT  ·  DESIGN</text>
 <text x="53" y="187" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.6" fill="#0E0E11">Design QA Reviewer Agent</text>
 <text x="56" y="233" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">Catch visual defects and generic AI look before you ship</text>
 <rect x="56.5" y="303.5" width="594" height="41" rx="20" fill="#F1EFEA" stroke="#E2DED6"/>
