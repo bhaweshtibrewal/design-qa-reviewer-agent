@@ -1,0 +1,4 @@
+.note { border-left: 3px solid #f59e0b; padding: 12px; }
+.toast::before {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 4px;
+}

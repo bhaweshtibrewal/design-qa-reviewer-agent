@@ -1,0 +1,2 @@
+.tab.active { border-bottom: 2px solid #2563eb; }
+.field:focus { border-left: 2px solid #2563eb; }

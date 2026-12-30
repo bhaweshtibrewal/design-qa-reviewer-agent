@@ -1,25 +1,100 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Design QA Reviewer Agent: Catch visual defects and generic AI look before you ship. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Design QA Reviewer Agent: Catch visual defects and generic AI look before you ship. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Design QA Reviewer Agent: AI agent skill
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/design-qa-reviewer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/design-qa-reviewer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/design-qa-reviewer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/design-qa-reviewer-agent/SKILL.md)
+<h3>Catch the visual defects on a page before your users see them.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/design-qa-reviewer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of design_slop_scan.py: three edge stripes named by file and line, then none after the fixes." width="100%"></picture></p>
 
 </div>
 
 **Design QA Reviewer Agent** (job title: Design QA Reviewer) is a free, open-source AI agent skill. It reviews pages, components and images for visual defects, with a code scanner for edge stripes. Ships a code scanner plus a checklist for social images. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>Finds what the code does not show</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Finds what the code does not show: quoted from the worked example" width="470">
+
+It reads screenshots at desktop and phone width, so uneven cards and buttons that do not line up get caught.
+
+<br clear="all">
+
+<h3>Contrast is computed, not guessed</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Contrast is computed, not guessed: quoted from the worked example" width="470">
+
+It works out the ratio and names a colour from your own tokens that passes.
+
+<br clear="all">
+
+<h3>Your brand rules win</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Your brand rules win: a captured run" width="470">
+
+A strict profile also flags display serifs and italics. It is off until you ask for it.
+
+<br clear="all">
+
+<h3>Leaves useful lines alone</h3>
+
+<img align="right" src="assets/row-4.svg" alt="Leaves useful lines alone: a captured run" width="470">
+
+The underline on an active tab and the border on a focused field are not reported.
+
+<br clear="all">
+
+**What it won't do:** the words on a page (use the [Copy Editor Agent](https://github.com/bhaweshtibrewal/copy-editor-agent)), building the fix (use the [UI Engineer Agent](https://github.com/bhaweshtibrewal/ui-engineer-agent)) or deciding the brand look (use the [Design Lead Agent](https://github.com/bhaweshtibrewal/design-lead-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The skill makes your agent a design QA reviewer. It:
+
+1. Renders the page at 1440 and 390 px in each theme and looks at the result.
+2. Walks a visual QA checklist: grid alignment, spacing scale, type scale, computed AA contrast, focus, hover and
+   active states, empty, loading and error states, long and translated text, phone layout, dark mode and images.
+3. Catches defects no text check sees: overlap, clipping, uneven gaps and low contrast over images.
+4. Runs a code scanner for one-sided edge stripes. A strict house-style profile also flags display serifs and
+   italics. Active tab underlines, focus states and italic on quotes and citations are never flagged.
+5. Runs a generated-look pass by eye: identical card grids, default gradients, gradient text, glass and glow, mixed
+   radii, emoji icons, abstract 3D art, fake product screens and invented proof. A pattern the brand owns is skipped.
+6. Hands back findings with Critical, Major or Minor severity and a marked screenshot for each. Words found in images
+   go to Copy Editor Agent, which owns the text tells.
+7. **Real windows.** Phone widths through device emulation and a short laptop window with the browser bar showing,
+   because both hide bugs.
+8. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/design-qa-reviewer-agent.md`, detects what it
+   can and asks at most 5 questions with defaults (never a secret, never over your edits).
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/design-qa-reviewer-agent
+cd design-qa-reviewer-agent/examples
+python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py before/
+python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py after/
+python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py hero.css --profile strict
+python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py tabs.css
+```
+
+</details>
 
 ## Quick install
 
@@ -45,24 +120,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-The skill makes your agent a design QA reviewer. It:
-
-1. Renders the page at 1440 and 390 px in each theme and looks at the result.
-2. Walks a visual QA checklist: grid alignment, spacing scale, type scale, computed AA contrast, focus, hover and
-   active states, empty, loading and error states, long and translated text, phone layout, dark mode and images.
-3. Catches defects no text check sees: overlap, clipping, uneven gaps and low contrast over images.
-4. Runs a code scanner for one-sided edge stripes. A strict house-style profile also flags display serifs and
-   italics. Active tab underlines, focus states and italic on quotes and citations are never flagged.
-5. Runs a generated-look pass by eye: identical card grids, default gradients, gradient text, glass and glow, mixed
-   radii, emoji icons, abstract 3D art, fake product screens and invented proof. A pattern the brand owns is skipped.
-6. Hands back findings with Critical, Major or Minor severity and a marked screenshot for each. Words found in images
-   go to Copy Editor Agent, which owns the text tells.
-7. **Real windows.** Phone widths through device emulation and a short laptop window with the browser bar showing,
-   because both hide bugs.
-8. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/design-qa-reviewer-agent.md`, detects what it
-   can and asks at most 5 questions with defaults (never a secret, never over your edits).
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
 ## First run
 
@@ -71,6 +130,30 @@ Install it and ask for a task. The first time, it looks for `.crew/profile.md` (
 project, asks at most 5 short questions with a default for each and shows what it will save before saving it. Say
 "skip" to use the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a
 secret (only the name of an environment variable) and never overwrites a line you edited.
+
+## How it works
+
+1. The skill is one folder: `skills/design-qa-reviewer-agent/SKILL.md`.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown plus small standard-library Python scripts: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes.
+- Look at the rendered page or image. Source code alone misses overlap, clipping and uneven gaps.
+- Replace a stripe with something that carries the same meaning. Never just delete the signal.
+- The scanner's serif and italic rules are style choices, not defects. A brand that owns a serif, an italic or a
+  stripe in its guidelines wins. Turn that rule off and say so.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -94,24 +177,10 @@ Scan src/ for one-sided edge stripes and replace each with something that keeps 
 Check these five carousel images before we post them: contrast, crop, labels and element count.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/design-qa-reviewer-agent/SKILL.md`.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown plus small standard-library Python scripts: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- Look at the rendered page or image. Source code alone misses overlap, clipping and uneven gaps.
-- Replace a stripe with something that carries the same meaning. Never just delete the signal.
-- The scanner's serif and italic rules are style choices, not defects. A brand that owns a serif, an italic or a
-  stripe in its guidelines wins. Turn that rule off and say so.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -119,7 +188,7 @@ Design QA Reviewer Agent is one folder in the open Agent Skills format (`skills/
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install design-qa-reviewer-agent@xtarvrse-skills` or copy `skills/design-qa-reviewer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install design-qa-reviewer-agent@bhaweshtibrewal` or copy `skills/design-qa-reviewer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/design-qa-reviewer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -142,15 +211,20 @@ mkdir -p ~/.agents/skills && cp -R design-qa-reviewer-agent/skills/design-qa-rev
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Design QA Reviewer Agent?
 
-Design QA Reviewer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It reviews pages, components and images for visual defects, with a code scanner for edge stripes.
+Design QA Reviewer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It reviews pages, components and images for visual defects, with a code scanner for edge stripes.
 
 ### Is Design QA Reviewer Agent a Claude skill?
 
-Yes. Design QA Reviewer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Design QA Reviewer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Design QA Reviewer Agent work with ChatGPT and Gemini?
 
@@ -172,13 +246,18 @@ Run `npx skills add bhaweshtibrewal/design-qa-reviewer-agent`. The other routes 
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install design-qa-reviewer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install design-qa-reviewer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -210,6 +289,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -223,7 +307,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -241,6 +325,8 @@ pip install skills-ref && agentskills validate skills/design-qa-reviewer-agent  
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -260,4 +346,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Design QA Reviewer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

@@ -1,13 +1,13 @@
 ---
 name: design-qa-reviewer-agent
 description: >-
-  Reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs. Use before shipping a page or redesign, after a UI change or before posting a social image.
+  Use when a page, component, slide or social image needs a visual check before it ships: a redesign, a UI change, layout on phone and desktop, dark mode, colour contrast, text that overflows or coloured side bars you want gone from cards. Looks at the rendered screenshots, not only the code. Checks alignment, spacing, type, contrast, states, overflow and the generic look of generated designs, then lists each defect with a severity and a fix. Includes a code scanner for edge stripes that can run in CI. Not for the words on a page (use copy-editor-agent), building the fix (use ui-engineer-agent) or deciding the brand look (use design-lead-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/design-qa-reviewer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Design QA Reviewer Agent
@@ -162,8 +162,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `design-qa-reviewer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/design-qa-reviewer-agent and opens a pull request that adds the
-  text to `skills/design-qa-reviewer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/design-qa-reviewer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
