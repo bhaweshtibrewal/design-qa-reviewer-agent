@@ -1,5 +1,5 @@
 {
-  "description": "Design QA Reviewer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs. Free under Apache-2.0.",
+  "description": "Design QA Reviewer Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reviews a page, component or image for visual defects and generic generated look: alignment, spacing, contrast, states, overflow and phone layout, plus a code scanner for edge stripes and decorative serifs. Apache-2.0.",
   "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
   "topics": [
     "design-qa",
@@ -18,7 +18,8 @@
     "cursor-skills",
     "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "open-source"
   ],
   "social_preview": "assets/social-preview.png"
 }
