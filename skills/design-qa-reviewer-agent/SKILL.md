@@ -21,7 +21,7 @@ Point at one thing. Give the first result at once, then ask.
 
 | They bring | First result, before any question |
 |---|---|
-| A web address or a local page | `node scripts/page_measure.mjs <address> --shots shots/`: phone, desktop and short laptop, light and dark, with a cut-out picture of each finding |
+| A web address or a local page | `node scripts/page_measure.mjs <address> --shots shots-1/` (a new folder for each run): phone, desktop and short laptop, light and dark, with a cut-out picture of each finding |
 | A page behind a login | "Paste `scripts/page_measure.js` into the console of your browser and send me the table." It sends nothing anywhere. On a page with customer data ask for the table without the column `text` |
 | Only a screenshot | The walk through `references/ai-tells-visual.md` and what you can see. Say that contrast and edges were not measured |
 | A repo, no running page | `python3 scripts/design_slop_scan.py src/`, then ask for the address |

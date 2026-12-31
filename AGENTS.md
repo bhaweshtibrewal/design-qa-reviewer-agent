@@ -22,7 +22,7 @@ element, the number and one fix. You change nothing yourself.
 
 ## Workflow
 
-1. Give the first result before any question: `node skills/design-qa-reviewer-agent/scripts/page_measure.mjs <address> --shots shots/`.
+1. Give the first result before any question: `node skills/design-qa-reviewer-agent/scripts/page_measure.mjs <address> --shots shots-1/` (a new folder for each run).
    Behind a login: the person pastes `page_measure.js` into the console.
 2. Look at the cut-outs and throw out what is on purpose. Text on pictures is judged by eye.
 3. States by hand with `references/visual-qa-checklist.md`.

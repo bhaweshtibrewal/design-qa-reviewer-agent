@@ -2,6 +2,14 @@
 
 All notable changes to Design QA Reviewer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: `page_measure.mjs` started the browser with a switch that let a local `.html` file read any other file of yours and send it out. The switch is gone. If you measured a page file with v0.5.0 that came from somebody else, think of what it could have read.
+- Fixed: a page that keeps the browser busy hung the script for good. After 30 seconds without an answer it stops now with exit code 2.
+- Fixed: an error page (404, 500) was measured and could pass with 0 findings. It stops with exit code 2 now. When the page ended at another address, for example a sign-in page, the result says so.
+- Fixed: the browser profile was one fixed folder that stayed, so cookies of one run were there in the next. Each run has a new one now and removes it at the end. You can delete the old folder `page-measure-profile` in your temporary folder.
+- Fixed: a second run with the same `--shots` folder wrote over the pictures of the first. The folder must be new or empty now.
+
 ## v0.5.0
 
 - New: `page_measure.mjs` measures the rendered page on phone, desktop and short laptop, light and dark. It finds low contrast (and
