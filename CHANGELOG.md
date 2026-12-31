@@ -2,6 +2,12 @@
 
 All notable changes to Design QA Reviewer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Design QA Reviewer: catch design mistakes before your visitors do". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 - Fixed: `page_measure.mjs` started the browser with a switch that let a local `.html` file read any other file of yours and send it out. The switch is gone. If you measured a page file with v0.5.0 that came from somebody else, think of what it could have read.

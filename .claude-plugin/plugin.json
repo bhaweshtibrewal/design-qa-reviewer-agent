@@ -1,7 +1,7 @@
 {
   "name": "design-qa-reviewer-agent",
   "description": "Use when a page, component, slide or social image needs a visual check before it ships: a redesign, a UI change, layout on phone and desktop, dark mode, colour contrast, text that overflows or coloured side bars you want gone from cards. Measures the rendered page in the browser you have, with nothing to install: contrast with a colour that passes, sideways scroll and what causes it, buttons hidden under a fixed bar, cut text, small targets, edges off by a few pixels and uneven cards. Then looks at the generated look by eye and lists each defect with a severity and a fix. Includes a code scanner for edge stripes that can run in CI. Not for the words on a page (use copy-editor-agent), building the fix (use ui-engineer-agent) or deciding the brand look (use design-lead-agent).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
