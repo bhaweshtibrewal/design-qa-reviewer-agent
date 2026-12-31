@@ -19,25 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Design QA Reviewer Agent** (job title: Design QA Reviewer) is a free, open-source AI agent skill. It reviews pages, components and images for visual defects, with a code scanner for edge stripes. Ships a code scanner plus a checklist for social images. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Design QA Reviewer Agent** (job title: Design QA Reviewer) is a free, open-source AI agent skill. It measures the rendered page in light and dark, on phone, desktop and short laptop. Each visual defect gets its number and a fix. Ships a code scanner plus a checklist for social images. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**Which of your buttons can nobody press?** One command measures the page as people get it, on phone, desktop and short laptop, light and
-dark:
-
-```text
-$ node skills/design-qa-reviewer-agent/scripts/page_measure.mjs examples/pricing/before.html
-CRITICAL  covered: a.end "Read the terms"
-          div.bar lies over it at the end of the page
-CRITICAL  contrast: div.plan > p "9 a month", 3 times
-          #6b7280 on #111827 is 3.67:1, needs 4.5:1. #7d838f passes
-MINOR     left edge off: section.faq > h3 "Which cards do you take?"
-          3 px off the line of 4 neighbours
-```
-
-Shortened, from `examples/pricing/`. It uses the Chrome, Edge or Chromium you have, with nothing to install. No Node, or a page behind a login? Paste
-`page_measure.js` into your browser's console.
 
 <h3>Finds what the code does not show</h3>
 
@@ -73,10 +57,6 @@ The underline on an active tab and the border on a focused field are not reporte
 
 **What it won't do:** the words on a page (use the [Copy Editor Agent](https://github.com/bhaweshtibrewal/copy-editor-agent)), building the fix (use the [UI Engineer Agent](https://github.com/bhaweshtibrewal/ui-engineer-agent)) or deciding the brand look (use the [Design Lead Agent](https://github.com/bhaweshtibrewal/design-lead-agent)).
 
-**What the scripts do not see:** `page_measure` sees the page as it loads: no open menus and no forms. Text on pictures is counted as not
-measured. A clean run is no accessibility certificate. `design_slop_scan.py` reads code, not the screen: it does not see a stripe made from a separate element, a background gradient, a width in a CSS variable or `before:` utility classes.
-It reads CSS, SCSS, Sass, Less, HTML, JS, TS, Vue, Svelte and Astro files only.
-
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
@@ -97,6 +77,26 @@ The skill makes your agent a design QA reviewer. It:
    because both hide bugs.
 8. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/design-qa-reviewer-agent.md`, detects what it
    can and asks at most 3 questions with defaults (never a secret, never over your edits).
+
+**Which of your buttons can nobody press?** One command measures the page as people get it, on phone, desktop and short laptop, light and
+dark:
+
+```text
+$ node skills/design-qa-reviewer-agent/scripts/page_measure.mjs examples/pricing/before.html
+CRITICAL  covered: a.end "Read the terms"
+          div.bar lies over it at the end of the page
+CRITICAL  contrast: div.plan > p "9 a month", 3 times
+          #6b7280 on #111827 is 3.67:1, needs 4.5:1. #7d838f passes
+MINOR     left edge off: section.faq > h3 "Which cards do you take?"
+          3 px off the line of 4 neighbours
+```
+
+Shortened, from `examples/pricing/`. It uses the Chrome, Edge or Chromium you have, with nothing to install. No Node, or a page behind a login? Paste
+`page_measure.js` into your browser's console.
+
+**What the scripts do not see:** `page_measure` sees the page as it loads: no open menus and no forms. Text on pictures is counted as not
+measured. A clean run is no accessibility certificate. `design_slop_scan.py` reads code, not the screen: it does not see a stripe made from a separate element, a background gradient, a width in a CSS variable or `before:` utility classes.
+It reads CSS, SCSS, Sass, Less, HTML, JS, TS, Vue, Svelte and Astro files only.
 
 </details>
 
@@ -241,7 +241,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Design QA Reviewer Agent?
 
-Design QA Reviewer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It reviews pages, components and images for visual defects, with a code scanner for edge stripes.
+Design QA Reviewer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It measures the rendered page in light and dark, on phone, desktop and short laptop. Each visual defect gets its number and a fix.
 
 ### Is Design QA Reviewer Agent a Claude skill?
 
