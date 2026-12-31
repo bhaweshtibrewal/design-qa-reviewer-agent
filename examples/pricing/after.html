@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company A plans (invented example)</title>
+<style>
+  :root { --ink: #111827; --soft: #6b7280; --ground: #ffffff; --card: #ffffff; --line: #d1d5db; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f9fafb; --ground: #0b1220; --card: #111827; --line: #374151; --soft: #9ca3af; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--ground); }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
+  .plans { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+  .plan { flex: 1 1 280px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; }
+  .plan p { color: var(--soft); }
+  .plan ul { padding-left: 18px; flex: 1; }
+  .plan a { display: inline-block; background: #2563eb; color: #fff; padding: 12px 18px; border-radius: 8px; text-decoration: none; }
+  .faq h3 { margin: 16px 0 0; font-size: 18px; }
+  .wide { overflow-x: auto; }
+  .table { width: 520px; border-collapse: collapse; margin: 32px 0; }
+  .table td, .table th { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #1d4ed8; color: #fff; padding: 18px 20px; text-align: center; }
+  .end { display: block; width: max-content; padding: 12px 0; color: #2563eb; }
+  @media (prefers-color-scheme: dark) { .end { color: #93c5fd; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Plans</h1>
+  <div class="plans">
+    <div class="plan"><h2>Start</h2><p>9 a month</p><ul><li>One desk</li><li>Email help</li></ul><a href="#start">Choose Start</a></div>
+    <div class="plan"><h2>Team</h2><p>29 a month</p><ul><li>Five desks</li><li>Email help</li><li>Shared calendar</li></ul><a href="#team">Choose Team</a></div>
+    <div class="plan"><h2>House</h2><p>79 a month</p><ul><li>All desks</li><li>Phone help</li></ul><a href="#house">Choose House</a></div>
+  </div>
+  <div class="wide"><table class="table"><tr><th>What</th><th>Start</th><th>Team</th><th>House</th></tr><tr><td>Desks</td><td>1</td><td>5</td><td>all</td></tr></table></div>
+  <section class="faq">
+    <h3>Can I stop at any time?</h3>
+    <h3>Do you have a yearly plan?</h3>
+    <h3>Which cards do you take?</h3>
+    <h3>Is there a trial?</h3>
+    <h3>Who sees my data?</h3>
+  </section>
+  <a class="end" href="#terms">Read the terms</a>
+</main>
+<div class="bar">New: shared calendars</div>
+</body>
+</html>

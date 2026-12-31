@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/design-qa-reviewer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/design-qa-reviewer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,22 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Design QA Reviewer Agent** (job title: Design QA Reviewer) is a free, open-source AI agent skill. It reviews pages, components and images for visual defects, with a code scanner for edge stripes. Ships a code scanner plus a checklist for social images. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**Which of your buttons can nobody press?** One command measures the page as people get it, on phone, desktop and short laptop, light and
+dark:
+
+```text
+$ node skills/design-qa-reviewer-agent/scripts/page_measure.mjs examples/pricing/before.html
+CRITICAL  covered: a.end "Read the terms"
+          div.bar lies over it at the end of the page
+CRITICAL  contrast: div.plan > p "9 a month", 3 times
+          #6b7280 on #111827 is 3.67:1, needs 4.5:1. #7d838f passes
+MINOR     left edge off: section.faq > h3 "Which cards do you take?"
+          3 px off the line of 4 neighbours
+```
+
+Shortened, from `examples/pricing/`. It uses the Chrome, Edge or Chromium you have, with nothing to install. No Node, or a page behind a login? Paste
+`page_measure.js` into your browser's console.
 
 <h3>Finds what the code does not show</h3>
 
@@ -57,7 +73,8 @@ The underline on an active tab and the border on a focused field are not reporte
 
 **What it won't do:** the words on a page (use the [Copy Editor Agent](https://github.com/bhaweshtibrewal/copy-editor-agent)), building the fix (use the [UI Engineer Agent](https://github.com/bhaweshtibrewal/ui-engineer-agent)) or deciding the brand look (use the [Design Lead Agent](https://github.com/bhaweshtibrewal/design-lead-agent)).
 
-**What the script does not see:** `design_slop_scan.py` reads code, not the screen: it does not see a stripe made from a separate element, a background gradient, a width in a CSS variable or `before:` utility classes.
+**What the scripts do not see:** `page_measure` sees the page as it loads: no open menus and no forms. Text on pictures is counted as not
+measured. A clean run is no accessibility certificate. `design_slop_scan.py` reads code, not the screen: it does not see a stripe made from a separate element, a background gradient, a width in a CSS variable or `before:` utility classes.
 It reads CSS, SCSS, Sass, Less, HTML, JS, TS, Vue, Svelte and Astro files only.
 
 <details>
@@ -65,7 +82,8 @@ It reads CSS, SCSS, Sass, Less, HTML, JS, TS, Vue, Svelte and Astro files only.
 
 The skill makes your agent a design QA reviewer. It:
 
-1. Renders the page at 1440 and 390 px in each theme and looks at the result.
+1. Measures the page at 390, 1440 and 1470 x 700 px in both themes: contrast with a colour that passes, sideways scroll, cut text,
+   covered buttons, small targets, edges, gaps, cards and images. One picture for each finding.
 2. Walks a visual QA checklist: grid alignment, spacing scale, type scale, computed AA contrast, focus, hover and
    active states, empty, loading and error states, long and translated text, phone layout, dark mode and images.
 3. Catches defects no text check sees: overlap, clipping, uneven gaps and low contrast over images.
@@ -78,7 +96,7 @@ The skill makes your agent a design QA reviewer. It:
 7. **Real windows.** Phone widths through device emulation and a short laptop window with the browser bar showing,
    because both hide bugs.
 8. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/design-qa-reviewer-agent.md`, detects what it
-   can and asks at most 5 questions with defaults (never a secret, never over your edits).
+   can and asks at most 3 questions with defaults (never a secret, never over your edits).
 
 </details>
 
@@ -95,6 +113,9 @@ python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py before/
 python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py after/
 python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py hero.css --profile strict
 python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py tabs.css
+cd ..
+node skills/design-qa-reviewer-agent/scripts/page_measure.mjs examples/pricing/before.html
+node skills/design-qa-reviewer-agent/scripts/page_measure.mjs examples/pricing/after.html
 ```
 
 </details>
@@ -128,30 +149,27 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/design-qa-reviewer-agent.md` (this role's answers). If they are missing it detects what it can from your
-project, asks at most 5 short questions with a default for each and shows what it will save before saving it. Say
-"skip" to use the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a
-secret (only the name of an environment variable) and never overwrites a line you edited.
+You get a first result from what you paste or point at, before any question. Then the skill reads `.crew/profile.md` (shared by
+every crew member) and `.crew/design-qa-reviewer-agent.md` if they exist, asks at most 3 short questions with defaults and offers to
+save the answers. Skip any question, or say "reconfigure" later. No secrets are stored, only environment variable names.
 
 ## How it works
 
 1. The skill is one folder: `skills/design-qa-reviewer-agent/SKILL.md`.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown plus small standard-library Python scripts: no binary, no background process and no account.
+4. The skill is Markdown, one standard-library Python script and one measurement for the browser (Node 22 or your console). It opens only the
+   address you give. No background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- Look at the rendered page or image. Source code alone misses overlap, clipping and uneven gaps.
+- Measured beats judged. Never write "contrast looks fine": give the ratio or say it was not measured.
+- Every finding names the element, the screen, the number and one fix.
+- A pattern the brand chose and wrote down is not a finding. Name the rule you left out.
 - Replace a stripe with something that carries the same meaning. Never just delete the signal.
-- The scanner's serif and italic rules are style choices, not defects. A brand that owns a serif, an italic or a
-  stripe in its guidelines wins. Turn that rule off and say so.
+- "0 findings" means the measured things are fine. It does not mean the page looks good.
 
 </details>
 
@@ -302,6 +320,8 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/design-qa-reviewer-agent/SKILL.mdthe workflow (Agent Skills format)
 AGENTS.md                         the same workflow for other agents
+skills/design-qa-reviewer-agent/scripts/page_measure.mjs   measures a page at three sizes in two themes
+skills/design-qa-reviewer-agent/scripts/page_measure.js   the same measurement for a browser console
 skills/design-qa-reviewer-agent/scripts/design_slop_scan.py   the code scanner (read only)
 skills/design-qa-reviewer-agent/references/                  replacements, social checklist, rules and limits
 tests/                            plain-assert tests (python3 tests/run_all.py)

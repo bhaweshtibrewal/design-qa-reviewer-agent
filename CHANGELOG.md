@@ -2,6 +2,16 @@
 
 All notable changes to Design QA Reviewer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `page_measure.mjs` measures the rendered page on phone, desktop and short laptop, light and dark. It finds low contrast (and
+  names a colour that passes), sideways scroll, buttons under a fixed bar, cut text, small targets, edges off by a few pixels, uneven gaps
+  and cards and stretched images. It uses the browser you have, with nothing to install.
+- New: `page_measure.js` is the same measurement to paste into a browser console, also behind a login.
+- New example: `examples/pricing/`, an invented page before and after.
+- Changed: the checklist holds only what the measurement does not reach.
+- `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.1
 
 Fixes to `design_slop_scan.py`. Some of these gave a false "0 finding(s)", so run it again on projects you passed before, above all on Tailwind and minified CSS.

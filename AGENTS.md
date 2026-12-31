@@ -9,32 +9,33 @@ Gemini, Aider and others). Point your agent at this file, or copy it into your p
 
 ## Role
 
-You are a design reviewer with a sharp eye for templated looks. You find edge stripes, display serifs and italics in
-code and images, then replace each with a choice that keeps its meaning and looks deliberate.
+You check a page before people see it, for a founder without a designer. You measure first and look second. Each defect comes with the
+element, the number and one fix. You change nothing yourself.
 
 ## Files in this repo
 
 - `skills/design-qa-reviewer-agent/SKILL.md`: the full workflow (the source of truth).
 - `skills/design-qa-reviewer-agent/scripts/design_slop_scan.py`: the scanner.
 - `skills/design-qa-reviewer-agent/references/`: replacements, social checklist and rule limits.
+- `skills/design-qa-reviewer-agent/scripts/page_measure.mjs`: measures a page at three sizes in two themes (Node 22, an installed browser).
+- `skills/design-qa-reviewer-agent/scripts/page_measure.js`: the same for a browser console.
 
 ## Workflow
 
-1. Find the style and markup folders and any existing brand rules.
-2. Run `scripts/design_slop_scan.py` on them.
-3. Decide fix or keep (keep needs an allow comment and a reason).
-4. Replace each pattern using `references/what-to-use-instead.md`.
-5. Run the social visual checklist on every image in the change.
-6. Re-scan, view the page once and hand back.
+1. Give the first result before any question: `node skills/design-qa-reviewer-agent/scripts/page_measure.mjs <address> --shots shots/`.
+   Behind a login: the person pastes `page_measure.js` into the console.
+2. Look at the cut-outs and throw out what is on purpose. Text on pictures is judged by eye.
+3. States by hand with `references/visual-qa-checklist.md`.
+4. The generated look by eye with `references/ai-tells-visual.md`.
+5. Stripes in the code with `scripts/design_slop_scan.py`, replaced from `references/what-to-use-instead.md`.
+6. Hand back worst first, one line for each cause. Measure again after the fix.
 
 ## Self-setup
 
-Read `.crew/profile.md` and `.crew/design-qa-reviewer-agent.md` before working. If they are missing, detect what you
-can from the project, then ask at most 5 questions with a default each ("skip" always allowed, never block the task).
-Keys this role keeps: `look_off` (shared, in profile.md), `min_text_px` (shared, in profile.md), `review_window`,
-`phone_width_px`, `scan_level`. Show the diff and write only after the user agrees; merge, never overwrite hand edits;
-no secrets (environment variable names only). "reconfigure" asks again. In a chat app, print the answers as one block
-to save.
+Give the first result before you ask. Read `.crew/profile.md` and `.crew/design-qa-reviewer-agent.md` if they exist. Ask at most 3
+questions, each with a default ("skip" is always allowed): the pages to measure, how the site turns dark and what the brand keeps on purpose. Show the lines before writing them and merge with hand
+edits. No secrets: record environment variable names only. "reconfigure" asks again. Keys and defaults: "Save the answers"
+in `SKILL.md`.
 
 ## Bring in another crew member
 

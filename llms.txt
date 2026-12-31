@@ -5,7 +5,7 @@
 Design QA Reviewer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/design-qa-reviewer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.1. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/design-qa-reviewer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
@@ -27,6 +27,8 @@ Self-setup: on first use it reads .crew/profile.md and .crew/design-qa-reviewer-
 - [what-to-use-instead.md](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/references/what-to-use-instead.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/references/worked-example.md): reference the skill loads on demand
 - [design_slop_scan.py](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/scripts/design_slop_scan.py): standard-library script the workflow runs
+- [page_measure.mjs](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/scripts/page_measure.mjs): script the skill runs in a browser
+- [page_measure.js](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent/blob/main/skills/design-qa-reviewer-agent/scripts/page_measure.js): script the skill runs in a browser
 
 ## Install
 
