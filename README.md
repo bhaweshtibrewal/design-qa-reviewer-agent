@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Design QA Reviewer Agent: Catch visual defects and generic AI look before you ship. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Design QA Reviewer Agent: Find the button nobody can press and the text nobody can read on your page. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Design QA Reviewer Agent: AI agent skill
 
-<h3>Catch the visual defects on a page before your users see them.</h3>
+<h3>Find the button nobody can press and the text nobody can read on your page.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of design_slop_scan.py: three edge stripes named by file and line, then none after the fixes." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: an invented pricing page is measured, with a covered link and grey text on a dark card, then it is measured again after the fixes." width="100%"></picture></p>
 
 </div>
 
@@ -23,19 +23,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Finds what the code does not show</h3>
+<h3>Defects with a number and a fix</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Finds what the code does not show: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="Defects with a number and a fix: quoted from the worked example" width="470">
 
-It reads screenshots at desktop and phone width, so uneven cards and buttons that do not line up get caught.
+It names what is off, by how much and what to change, on phone and desktop, in light and dark.
 
 <br clear="all">
 
-<h3>Contrast is computed, not guessed</h3>
+<h3>Edge stripes, found in the code</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Contrast is computed, not guessed: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="Edge stripes, found in the code: a captured run" width="470">
 
-It works out the ratio and names a colour from your own tokens that passes.
+A second script names each coloured stripe by file and line. The same meaning fits in a chip or a tint.
 
 <br clear="all">
 
@@ -51,7 +51,7 @@ A strict profile also flags display serifs and italics. It is off until you ask 
 
 <img align="right" src="assets/row-4.svg" alt="Leaves useful lines alone: a captured run" width="470">
 
-The underline on an active tab and the border on a focused field are not reported.
+The underline on an active tab and the border on a focused field are not reported. The fixed files are clean too.
 
 <br clear="all">
 
@@ -109,13 +109,9 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/design-qa-reviewer-agent
 cd design-qa-reviewer-agent/examples
-python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py before/
-python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py after/
+python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py before/notes.css
+python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py tabs.css after/
 python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py hero.css --profile strict
-python3 ../skills/design-qa-reviewer-agent/scripts/design_slop_scan.py tabs.css
-cd ..
-node skills/design-qa-reviewer-agent/scripts/page_measure.mjs examples/pricing/before.html
-node skills/design-qa-reviewer-agent/scripts/page_measure.mjs examples/pricing/after.html
 ```
 
 </details>
