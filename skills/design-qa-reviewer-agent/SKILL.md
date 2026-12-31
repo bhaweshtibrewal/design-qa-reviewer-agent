@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/design-qa-reviewer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Design QA Reviewer Agent
@@ -121,6 +121,11 @@ and display-type skip their rules, and `scan_level` sets the level. Flags win; w
 - Screenshots at 1440 and 390 with each finding marked.
 - A one-line pass note per checked image.
 - Scanner output, with exit code 1 while findings remain (0 with `--warn-only`).
+
+## What the script does not see
+
+`design_slop_scan.py` reads code, not the screen: it does not see a stripe made from a separate element, a background gradient, a width in a CSS variable or `before:` utility classes.
+It reads CSS, SCSS, Sass, Less, HTML, JS, TS, Vue, Svelte and Astro files only.
 
 ## Quality checklist
 

@@ -140,5 +140,8 @@ def test_crew_profile_look_off_skips_rules():
         assert ds.main(["a.css"], out=io.StringIO()) == 1
         os.makedirs(".crew")
         pathlib.Path(".crew/profile.md").write_text("look_off: edge-strip, theme\n", encoding="utf-8")
-        assert ds.main(["a.css"], out=io.StringIO()) == 0
+        assert ds.main(["a.css"], out=io.StringIO()) == 2  # no rule is left, so nothing was checked
+        pathlib.Path("b.css").write_text("h1 { font-family: 'Playfair Display'; border-left: 4px solid #c00; }\n", encoding="utf-8")
+        out = io.StringIO()
+        assert ds.main(["b.css", "--profile", "strict"], out=out) == 1 and "[serif]" in out.getvalue() and "[stripe]" not in out.getvalue()
     _in_empty_dir(body)

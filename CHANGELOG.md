@@ -2,6 +2,16 @@
 
 All notable changes to Design QA Reviewer Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+Fixes to `design_slop_scan.py`. Some of these gave a false "0 finding(s)", so run it again on projects you passed before, above all on Tailwind and minified CSS.
+
+- Fixed: a path that does not exist and a project inside a folder named `build` gave "0 finding(s)" although no file was read. Nothing scanned is now exit 2, only folders below your path are skipped and skipped folders are named.
+- Fixed: `border-width: 0 0 0 4px`, `border-left-width: 4px`, `border-left: solid 4px red`, an inset shadow with `inset` at the end and widths in rem were not seen.
+- Fixed: a `focus:` class anywhere on the line excused every stripe on it. Only the class that carries `focus:` is excused now.
+- Fixed: in minified CSS one focus or active tab rule excused the whole file. Each rule is judged by its own selector now.
+- Fixed: an empty `--serif-list` or a run with every rule turned off passed. That is now exit 2.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.
