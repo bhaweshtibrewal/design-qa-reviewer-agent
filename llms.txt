@@ -1,19 +1,19 @@
 # Design QA Reviewer Agent
 
-> Design QA Reviewer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the button nobody can press and the text nobody can read on your page. Measures the rendered page in the browser you have, with nothing to install: contrast with a colour that passes, sideways scroll and what causes it, buttons hidden under a fixed bar, cut text, small targets, edges off by a few pixels and uneven cards. Then looks at the generated look by eye and lists each defect with a severity and a fix. Free under Apache-2.0.
+> Design QA Reviewer Agent: an AI agent skill for any AI assistant or agent. Find the button nobody can press and the text nobody can read on your page. Measures the rendered page in the browser you have, with nothing to install: contrast with a colour that passes, sideways scroll and what causes it, buttons hidden under a fixed bar, cut text, small targets, edges off by a few pixels and uneven cards. Then looks at the generated look by eye and lists each defect with a severity and a fix. Free under Apache-2.0.
 
 Design QA Reviewer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/design-qa-reviewer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/design-qa-reviewer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/design-qa-reviewer-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/design-qa-reviewer-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -33,7 +33,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/design-qa-reviewer-
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/design-qa-reviewer-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/design-qa-reviewer-agent` then `/plugin install design-qa-reviewer-agent@design-qa-reviewer-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/design-qa-reviewer-agent` then `/plugin install design-qa-reviewer-agent@design-qa-reviewer-agent`
 
 ## Optional
 
