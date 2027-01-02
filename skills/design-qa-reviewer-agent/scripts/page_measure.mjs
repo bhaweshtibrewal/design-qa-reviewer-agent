@@ -44,7 +44,7 @@ export function options(argv) {
   if (!o.url) throw new Stop('give one address or one .html file');
   if (/^[a-z]+:\/\//i.test(o.url)) { if (!/^(https?|file):/i.test(o.url)) throw new Stop('the address must start with http, https or file'); }
   else if (existsSync(o.url)) o.url = pathToFileURL(resolve(o.url)).href;
-  else if (/^(localhost|[\w-]+(\.[\w-]+)+)(:\d+)?(\/|$)/.test(o.url) && !/\.html?$/i.test(o.url)) o.url = (o.url.startsWith('localhost') ? 'http://' : 'https://') + o.url;
+  else if (/^(localhost|[\w-]+(\.[\w-]+)+)(:\d+)?(\/|$)/.test(o.url) && !/\.html?$/i.test(o.url)) o.url = (/^(localhost|\d+(\.\d+){3})(?=[:/]|$)/.test(o.url) ? 'http://' : 'https://') + o.url;
   else throw new Stop(`${o.url} is no file and no address`);
   return o;
 }

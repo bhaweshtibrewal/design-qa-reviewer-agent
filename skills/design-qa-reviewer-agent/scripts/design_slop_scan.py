@@ -39,17 +39,18 @@ LEN = r"(-?\d*\.?\d+)(px|rem|em)?"
 STRIPE = re.compile(rf"\bborder(?:-({SIDE})(?:-width)?|({CAMEL})(?:Width)?)\s*:\s*['\"]?\s*([^;'\"\n}}]+)", re.I)
 WIDTHS = re.compile(r"\bborder-?width\s*:\s*['\"]?\s*([^;'\"\n}]+)", re.I)
 WIDTH = re.compile(r"(?<![\w.(#-])(?:(\d*\.?\d+)(px|rem|em)|(thick)|(medium))(?![\w-])", re.I)
-INSET = re.compile(rf"\binset\s+{LEN}\s+{LEN}\s+0(?:px)?\b", re.I)
+INSET = re.compile(rf"\binset\s+{LEN}\s+{LEN}(?:\s+0(?:px)?\b|(?![\w.%])(?=\s*(?:[^\s\d.-]|$)))", re.I)  # the blur may be left out
 INSET_LAST = re.compile(rf"(?<![\w.-]){LEN}\s+{LEN}\s+0(?:px)?(?:\s+0(?:px)?)?(?:\s+[^,;{{}}\n]*?)?\s*\binset\b(?!\s*-?[\d.])", re.I)
-TW_INSET = re.compile(rf"shadow-\[inset_{LEN}_{LEN}_0")
-TW_SIDE = re.compile(r"(?<![\w-])border-([lrtbse])-(?:[2-8]|\[\d*\.?\d+(?:px|rem|em)\])(?![\w-])")
-FONT_FAMILY = re.compile(r"\bfont-?family\s*:\s*([^;}\n]+)", re.I)
+TW_INSET = re.compile(rf"shadow-\[inset_{LEN}_{LEN}_(?:0|(?=[^\d._-]))")
+TW_SIDE = re.compile(r"(?<![\w-])border-([lrtbse])-(?:[2-8]|\[(\d*\.?\d+)(px|rem|em)\])(?![\w-])")
+FONT_FAMILY = re.compile(r"\bfont(?:-?family)?\s*:\s*([^;}\n]+)", re.I)
 TW_SERIF = re.compile(r"(?<![\w-])font-serif(?![\w-])")
-ITALIC_CSS = re.compile(r"\bfont-?style\s*:\s*['\"]?italic\b", re.I)
+ITALIC_CSS = re.compile(r"\bfont(?:-?style\s*:\s*['\"]?|\s*:[^;{}\n]*?(?<![\w-]))italic\b", re.I)
 CLASS_ATTR = re.compile(r"\bclass(?:Name)?\s*=\s*[{\"'`]([^\"'`}]*)")
 TW_ITALIC = re.compile(r"(?<![\w:-])italic(?![\w-])")
 AFFORDANCE = re.compile(r"(?<![a-z])(active|selected|current|tabs?|underline)(?![a-z])", re.I)
-FOCUS = re.compile(r"(?<!on)focus", re.I)
+COLOUR_WORD = re.compile(r"(?<![a-z])(?:(?:border(?:-[a-z])?|text|bg|fill|stroke|ring|outline|decoration)-current(?![\w-])|currentcolor)", re.I)  # a colour, not a state
+FOCUS = re.compile(r"(?<!on)(?<!auto)focus(?!-(?!visible|within))", re.I)
 BOTTOM = {"bottom", "block-end", "blockend", "b"}
 SEMANTIC_ITALIC_TAG = re.compile(r"<(cite|blockquote|em|i|q|var)[\s>/]", re.I)
 SEMANTIC_ITALIC_SEL = re.compile(r"(?:^|[\s,>+~(])(cite|blockquote|em|i|q|var)(?=$|[\s,.:#\[>+~)])", re.I)
@@ -66,6 +67,22 @@ def width(value: str) -> float:
     if not m:
         return 0
     return px(float(m.group(1)), m.group(2)) if m.group(1) else 5 if m.group(3) else 3
+
+
+def affordance(text: str) -> bool:
+    """A word for an active, selected or current thing, a tab or an underline. isActive counts as well, setActive does not."""
+    return bool(AFFORDANCE.search(re.sub(r"(?<![A-Za-z])is(?=[A-Z])", "is ", COLOUR_WORD.sub("", text))))
+
+
+def style_widths(name: str, tail: str) -> float:
+    """The widest edge in a style object value: 4, '4px solid red', on ? '4px solid red' : 'none'."""
+    value = re.match(r"(?:[^,;}'\"`\n]|'[^'\n]*'|\"[^\"\n]*\"|`[^`\n]*`)*", tail).group(0)
+    quoted = re.findall(r"'[^']*'|\"[^\"]*\"|`[^`]*`", value)
+    bare = re.sub(r"'[^']*'|\"[^\"]*\"|`[^`]*`", " ", value)
+    sizes = [width(q[1:-1]) for q in quoted if "transparent" not in q.lower() and "none" not in q.lower()]
+    if name.lower().endswith("width"):  # a number without a unit is in pixels
+        sizes += [float(v) for v in re.findall(r"(?:^|[?:]|&&|\|\|)\s*(\d*\.?\d+)(?![\w.%])", bare)]
+    return max(sizes, default=0)
 
 
 def one_edge(value: str):
@@ -118,10 +135,12 @@ def scan_text(text: str, path: str = "<text>", serifs=DEFAULT_SERIFS, skip=froze
         ctx, css = context(n), "-" in m.group(0).split(":")[0] and "border-" in m.group(0).lower()
         util = re.search(r"[^\s\"'`{}]*$", lines[n - 1][:m.start()]).group(0)  # focus: in focus:border-l-4
         around = selector_at(n, m.start())
+        if around.rstrip().endswith("="):  # className={...}: code in a tag, not a selector
+            around = ""
         if FOCUS.search(around) or (FOCUS.search(util) and ":" in util):
             return True
         near = around if css and "{" in ctx and around.strip() else ctx
-        return side.lower() in BOTTOM and bool(AFFORDANCE.search(near))
+        return side.lower() in BOTTOM and affordance(near)
 
     for n, line in enumerate(lines, 1):
         ctx = context(n)
@@ -129,7 +148,10 @@ def scan_text(text: str, path: str = "<text>", serifs=DEFAULT_SERIFS, skip=froze
         if "stripe" not in skip:
             for m in STRIPE.finditer(line):
                 rest = m.group(3).lower()
-                if width(rest) >= 2 and "transparent" not in rest and "none" not in rest and not allowed(n, m, m.group(1) or m.group(2)):
+                thick = width(rest) >= 2 and "transparent" not in rest and "none" not in rest
+                if m.group(2):
+                    thick = thick or style_widths(m.group(0).split(":")[0].strip(), line[m.start() + m.group(0).index(":") + 1:]) >= 2
+                if thick and not allowed(n, m, m.group(1) or m.group(2)):
                     add(n, "stripe", "coloured border on one edge only")
             for m in WIDTHS.finditer(line):
                 side = one_edge(m.group(1))
@@ -141,7 +163,7 @@ def scan_text(text: str, path: str = "<text>", serifs=DEFAULT_SERIFS, skip=froze
                 x, y = (px(abs(float(m.group(i))), m.group(i + 1) or "px") for i in (1, 3))
                 if (x == 0) != (y == 0) and max(x, y) >= 2 and not allowed(n, m, ""):
                     add(n, "stripe", "inset shadow drawn on one edge only")
-        if "tailwind" not in skip and any(not allowed(n, m, m.group(1)) for m in TW_SIDE.finditer(line)):
+        if "tailwind" not in skip and any(not allowed(n, m, m.group(1)) for m in TW_SIDE.finditer(line) if not m.group(2) or px(float(m.group(2)), m.group(3)) >= 2):
             add(n, "tailwind", "one-side border utility (edge stripe)")
         if "serif" not in skip:
             for m in FONT_FAMILY.finditer(line):
@@ -151,10 +173,11 @@ def scan_text(text: str, path: str = "<text>", serifs=DEFAULT_SERIFS, skip=froze
                     add(n, "serif", f"decorative display serif: {hit}")
             if TW_SERIF.search(line):
                 add(n, "serif", "font-serif utility")
-        if "italic" not in skip and not italic_ok:
-            if ITALIC_CSS.search(line):
+        if "italic" not in skip:
+            tag = SEMANTIC_ITALIC_TAG.search(line)
+            if not tag and any(not SEMANTIC_ITALIC_SEL.search(selector_at(n, m.start())) for m in ITALIC_CSS.finditer(line)):
                 add(n, "italic", "italic text style")
-            for m in CLASS_ATTR.finditer(line):
+            for m in [] if italic_ok else CLASS_ATTR.finditer(line):
                 if TW_ITALIC.search(m.group(1)):
                     add(n, "italic", "italic utility class")
     if "pseudo-bar" not in skip:
@@ -168,7 +191,12 @@ def scan_text(text: str, path: str = "<text>", serifs=DEFAULT_SERIFS, skip=froze
             box = box.group(1).split() if box else []
             tall = box in (["0", "auto", "0", "0"], ["0", "0", "0", "auto"], ["0", "auto"], ["0"]) or "height:100%" in body or ("top:0" in body and "bottom:0" in body) or "inset-block:0" in body
             wide = box in (["0", "0", "auto", "0"], ["auto", "0", "0", "0"], ["auto", "0"], ["0"]) or "width:100%" in body or ("left:0" in body and "right:0" in body) or "inset-inline:0" in body
-            if (w and 1 <= px(float(w.group(1)), w.group(2)) <= 6 and tall) or (h and 1 <= px(float(h.group(1)), h.group(2)) <= 6 and wide):
+            upright = w and 1 <= px(float(w.group(1)), w.group(2)) <= 6 and tall
+            if upright or (h and 1 <= px(float(h.group(1)), h.group(2)) <= 6 and wide):
+                at_bottom = not upright and (box in (["auto", "0", "0", "0"], ["auto", "0"]) or bool(re.search(r"(?<![-\w])bottom:", body)) and not re.search(r"(?<![-\w])top:", body))
+                names = re.sub(r"/\*.*?\*/|//[^\n]*", "", m.group(1), flags=re.S).split(";")[-1].split(",")
+                if all(FOCUS.search(s) or (at_bottom and affordance(s)) for s in names):
+                    continue
                 start = text.count("\n", 0, m.start(2)) + 1
                 add(start, "pseudo-bar", "thin absolutely-placed bar on an edge (::before or ::after)")
     return sorted(found, key=lambda f: (f["line"], f["rule"]))
@@ -294,6 +322,8 @@ def scan(a, out) -> int:
     print(f"design_slop_scan: {count} file(s) read", file=sys.stderr)
     if a.json:
         print(json.dumps(findings, indent=2), file=out)
+        if skipped:
+            print(f"NOT SCANNED: folders named {', '.join(sorted(skipped))}", file=sys.stderr)
     else:
         for f in findings:
             print(f"{f['file']}:{f['line']}: [{f['rule']}] {f['message']}  | {f['text']}", file=out)

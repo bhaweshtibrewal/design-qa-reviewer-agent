@@ -2,6 +2,15 @@
 
 All notable changes to Design QA Reviewer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+- The code scanner now finds stripes in React styles that use a plain number (`borderLeftWidth: 4`) and styles that depend on a condition (`on ? '4px solid red' : 'none'`). It also finds an inset shadow written without a blur (`inset 4px 0 red`). All three passed as clean before.
+- `currentColor`, `border-current`, `autoFocus` and a class such as `focus-areas` no longer excuse a stripe.
+- An underline on an active tab is no longer flagged when it is drawn with `::after` or stands in a React condition. A 1 px divider such as `border-b-[1px]` is no longer flagged.
+- `--profile strict` reads the short `font:` line. In minified CSS an `em` rule no longer hides an italic rule on the same line.
+- `--json` says on the error channel which folders were not scanned.
+- `page_measure.mjs 127.0.0.1:5173` opens with http. Before, it asked for https and stopped.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

@@ -42,6 +42,13 @@ def test_addresses_and_sizes():
     assert got == ["http://localhost:3000/a", "https://example.com", [[390, 844], [768, 1024]]], got
 
 
+def test_a_local_number_address_opens_with_http():
+    if not NODE:
+        return
+    got = json.loads(node("console.log(JSON.stringify(['127.0.0.1:5173/a', '192.168.1.20:3000', 'localhost:3000', '10.example.com'].map((u) => m.options([u]).url)))"))
+    assert got == ["http://127.0.0.1:5173/a", "http://192.168.1.20:3000", "http://localhost:3000", "https://10.example.com"], got
+
+
 def test_one_finding_on_three_screens_is_one_line_and_critical_comes_first():
     if not NODE:
         return
